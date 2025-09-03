@@ -1,46 +1,235 @@
-# Getting Started with Create React App
+# React Component Library
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern React component library built with TypeScript, TailwindCSS, and Storybook.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+- **InputField Component**: Flexible input component with validation states, variants, and sizes
+- **DataTable Component**: Feature-rich data table with sorting, selection, and loading states
+- **TypeScript**: Full type safety and IntelliSense support
+- **TailwindCSS**: Modern, utility-first CSS framework
+- **Storybook**: Interactive component documentation and testing
+- **Responsive Design**: Mobile-first approach
+- **Accessibility**: ARIA labels and keyboard navigation support
 
-### `npm start`
+## 🛠️ Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- React 19
+- TypeScript
+- TailwindCSS
+- Storybook
+- Heroicons
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## 📦 Installation
 
-### `npm test`
+1. Clone the repository:
+```bash
+git clone <your-repo-url>
+cd react-component-library
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+2. Install dependencies:
+```bash
+npm install
+```
 
-### `npm run build`
+3. Start the development server:
+```bash
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+4. Open Storybook:
+```bash
+npm run storybook
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🎯 Components
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### InputField
 
-### `npm run eject`
+A flexible input component with multiple variants, sizes, and states.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+#### Props
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```typescript
+interface InputFieldProps {
+  value?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  label?: string;
+  placeholder?: string;
+  helperText?: string;
+  errorMessage?: string;
+  disabled?: boolean;
+  invalid?: boolean;
+  variant?: 'filled' | 'outlined' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  type?: 'text' | 'password' | 'email' | 'number';
+  clearable?: boolean;
+  showPasswordToggle?: boolean;
+  loading?: boolean;
+  required?: boolean;
+  id?: string;
+  name?: string;
+}
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+#### Features
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+- **Variants**: filled, outlined, ghost
+- **Sizes**: small, medium, large
+- **States**: disabled, invalid, loading
+- **Optional**: clear button, password toggle
+- **Accessibility**: ARIA labels and descriptions
 
-## Learn More
+#### Usage
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```tsx
+import { InputField } from './components/InputField';
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+<InputField
+  label="Email Address"
+  placeholder="Enter your email"
+  type="email"
+  required
+  helperText="We'll never share your email"
+/>
+```
+
+### DataTable
+
+A feature-rich data table component with sorting, selection, and loading states.
+
+#### Props
+
+```typescript
+interface DataTableProps<T> {
+  data: T[];
+  columns: Column<T>[];
+  loading?: boolean;
+  selectable?: boolean;
+  onRowSelect?: (selectedRows: T[]) => void;
+  emptyText?: string;
+  className?: string;
+}
+
+interface Column<T> {
+  key: string;
+  title: string;
+  dataIndex: keyof T;
+  sortable?: boolean;
+  render?: (value: any, record: T) => React.ReactNode;
+  width?: string;
+}
+```
+
+#### Features
+
+- **Sorting**: Click column headers to sort data
+- **Selection**: Single and multiple row selection
+- **Loading State**: Skeleton loading animation
+- **Empty State**: Customizable empty state message
+- **Custom Rendering**: Render custom cell content
+- **Responsive**: Horizontal scrolling on small screens
+
+#### Usage
+
+```tsx
+import { DataTable, Column } from './components/DataTable';
+
+const columns: Column<User>[] = [
+  { key: 'name', title: 'Name', dataIndex: 'name', sortable: true },
+  { key: 'email', title: 'Email', dataIndex: 'email', sortable: true },
+];
+
+<DataTable
+  data={users}
+  columns={columns}
+  selectable
+  onRowSelect={setSelectedUsers}
+/>
+```
+
+## 🎨 Styling
+
+The components use TailwindCSS for styling with a consistent design system:
+
+- **Colors**: Gray scale with blue accents
+- **Spacing**: Consistent spacing scale (4, 8, 12, 16, 20, 24, 32, 48, 64)
+- **Typography**: Responsive font sizes and weights
+- **Shadows**: Subtle shadows for depth
+- **Transitions**: Smooth hover and focus transitions
+
+## 📱 Responsive Design
+
+All components are built with a mobile-first approach:
+
+- **Grid Layouts**: Responsive grid systems
+- **Flexible Sizing**: Adaptive component sizes
+- **Touch Friendly**: Appropriate touch targets
+- **Breakpoints**: Standard TailwindCSS breakpoints
+
+## ♿ Accessibility
+
+Components include comprehensive accessibility features:
+
+- **ARIA Labels**: Proper labeling for screen readers
+- **Keyboard Navigation**: Full keyboard support
+- **Focus Management**: Visible focus indicators
+- **Semantic HTML**: Proper HTML structure
+- **Color Contrast**: WCAG compliant color combinations
+
+## 🧪 Testing
+
+Run tests with:
+
+```bash
+npm test
+```
+
+## 📚 Storybook
+
+Storybook provides interactive documentation for all components:
+
+```bash
+npm run storybook
+```
+
+Features:
+- Interactive component playground
+- Props documentation
+- Visual testing
+- Component variants
+- Accessibility testing
+
+## 🚀 Deployment
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Deploy Storybook:
+
+```bash
+npm run build-storybook
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## 📄 License
+
+MIT License - see LICENSE file for details.
+
+## 🙏 Acknowledgments
+
+- React team for the amazing framework
+- TailwindCSS for the utility-first CSS approach
+- Storybook for component documentation
+- Heroicons for beautiful icons
